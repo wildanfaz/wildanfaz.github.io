@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildan, creator and developer from Indonesia</title>
+<meta name="description" content="Wildan turns ideas into finished mobile apps, games, websites, videos and stories.">
+<meta property="og:title" content="Wildan, creator and developer from Indonesia">
+<meta property="og:description" content="Ideas turned into finished mobile apps, games, websites, videos and stories.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wildanfaz.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1A18'/%3E%3Cpath d='M5 7h22v12H5z' fill='%23FFB81C'/%3E%3Cpath d='M7 7v20M25 7v20' stroke='%23F1F4EE' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400..600&display=swap">
+<script>
+  // Apply a saved theme before the page paints. Without one, the device setting decides.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #F3F6F3; --ink: #10201D; --muted: #4A5B56; --line: #C9D3CE; --surface: #E3EAE5;
+  --band: #10201D; --pole: #10201D; --beam: .8;
+  --gold: #FFB81C; --on-gold: #10201D;
+  --head: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "Figtree", system-ui, sans-serif;
+  --gap: clamp(5.5rem, 13vw, 10rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0E1A18; --ink: #F1F4EE; --muted: #A9B8B2; --line: #2C3D39; --surface: #182824;
+    --band: #050C0B; --pole: #4B5E58; --beam: .6;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E1A18; --ink: #F1F4EE; --muted: #A9B8B2; --line: #2C3D39; --surface: #182824;
+  --band: #050C0B; --pole: #4B5E58; --beam: .6;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-size: clamp(2.6rem, 8vw, 5.25rem); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.wrap { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
+section { scroll-margin-top: 1.5rem; }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--gold); color: var(--on-gold); padding: .7rem 1rem; }
+.skip:focus { top: 1rem; }
+
+/* Header */
+.top { display: flex; align-items: center; gap: .35rem; padding-block: .9rem 1.6rem; }
+.top a { padding: .65rem .75rem; text-decoration: none; font-weight: 600; }
+.top a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.top a:first-child { margin-left: -.75rem; }
+.theme { margin-left: auto; margin-right: -11px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%; }
+.theme:hover { background: var(--surface); }
+
+/* Hero: a village film screen, its beam and its audience */
+.stage { position: relative; }
+.stage::before, .stage::after { content: ""; position: absolute; z-index: 1; top: -.9rem; bottom: calc(2px - clamp(210px, 25vw, 320px)); width: 8px; border-radius: 8px 8px 0 0; background: var(--pole); }
+.stage::before { left: 0; } .stage::after { right: 0; }
+.screen { position: relative; z-index: 2; margin-inline: 8px; background: var(--gold); color: var(--on-gold); padding: clamp(1.6rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) clamp(1.8rem, 5vw, 3.6rem); }
+.screen :focus-visible { outline-color: var(--on-gold); }
+h1 { font-size: clamp(4.4rem, 24.5vw, 21.5rem); line-height: .8; letter-spacing: -.035em; margin-left: -.03em; }
+.lead { font: 700 clamp(1.6rem, 4.3vw, 3rem)/1.1 var(--head); letter-spacing: -.02em; max-width: 21ch; text-wrap: balance; }
+.sub { max-width: 42ch; margin-top: 1rem; }
+.intro { margin-top: clamp(1.4rem, 3.5vw, 2.6rem); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.7rem; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.1rem; border: 2px solid var(--on-gold); border-radius: 6px; font-weight: 600; text-decoration: none; transition: background-color .2s, color .2s; }
+.btn.main, .btn:hover { background: var(--on-gold); color: #FFF; }
+.btn.main:hover { background: transparent; color: var(--on-gold); }
+.crowd { position: relative; z-index: 2; height: clamp(210px, 25vw, 320px); margin-bottom: -1px; overflow: hidden; }
+.crowd svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.beam { position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100% - 3.5rem, 73rem); height: 46%; }
+.beam i { display: block; height: 100%; opacity: var(--beam); background: linear-gradient(rgb(255 184 28 / .35), var(--gold)); clip-path: polygon(0 0, 100% 0, 50.6% 100%, 49.4% 100%); }
+.crowd .people { fill: var(--band); stroke: var(--band); }
+
+/* Services */
+.band { background: var(--band); color: #F1F4EE; padding-block: clamp(3.5rem, 8vw, 6rem) var(--gap); }
+.band p { color: #B4C2BC; }
+.main-service { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.main-service h3 { font-size: clamp(3.9rem, 16.5vw, 11.5rem); line-height: .84; letter-spacing: -.035em; color: var(--gold); }
+.main-service p { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; max-width: 38ch; margin-top: 1.6rem; color: #F1F4EE; }
+.others { margin-top: clamp(3rem, 7vw, 5.5rem); }
+.others li { display: grid; gap: .3rem; padding-block: 1.25rem; border-top: 1px solid #2C3D39; }
+.others h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.1; transition: color .2s, translate .25s; }
+
+/* Work */
+.work { padding-block: var(--gap); }
+.piece { margin-top: clamp(4rem, 10vw, 8rem); }
+.work > h2 + .piece { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.piece h3 { font-size: clamp(2.1rem, 5.4vw, 3.9rem); }
+.piece p { color: var(--muted); max-width: 44ch; margin-top: 1rem; font-size: 1.125rem; }
+.go { display: inline-block; margin-top: 1.1rem; padding-block: .5rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.go:hover { text-decoration-thickness: 6px; }
+
+/* Placeholder: visible until the matching image exists in /images */
+.shot { position: relative; overflow: hidden; border-radius: 8px; background: var(--surface); }
+.shot > span { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: .75rem; border: 2px dashed var(--muted); border-radius: inherit; color: var(--muted); font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
+.shot b { display: block; color: var(--ink); font-weight: 600; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone { aspect-ratio: 9 / 19; border-radius: 22px; }
+.video { aspect-ratio: 16 / 9; }
+.wide { aspect-ratio: 4 / 3; }
+
+.trio { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: 2.2rem; }
+.trio .shot:nth-child(2) { margin-top: 2.5rem; margin-bottom: -2.5rem; }
+.trio .shot:nth-child(3) { display: none; }
+.split { display: grid; gap: 2rem; }
+.split .phone { width: min(74%, 19rem); }
+.channels { display: grid; gap: 2.8rem; }
+.channels .shot { margin-bottom: 1.3rem; }
+.channels h3 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.house .shot { margin-bottom: 1.6rem; }
+
+/* How I work */
+.how { padding-bottom: var(--gap); }
+.steps { counter-reset: s; margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; gap: 2.4rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 3.4rem 1fr; align-items: start; }
+.steps li::before { content: counter(s); font: 800 3.4rem/.85 var(--head); }
+.steps h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.1; }
+.steps p { color: var(--muted); margin-top: .6rem; max-width: 34ch; }
+
+/* Contact */
+.contact { background: var(--gold); color: var(--on-gold); padding-block: clamp(4rem, 10vw, 7.5rem) 2rem; }
+.contact :focus-visible { outline-color: var(--on-gold); }
+.contact h2 { font-size: clamp(3.2rem, 11.5vw, 8.5rem); line-height: .9; letter-spacing: -.045em; max-width: 9ch; }
+.contact .say { font-size: 1.2rem; max-width: 36ch; margin-top: 1.5rem; }
+.links { margin-top: clamp(2.5rem, 6vw, 4rem); border-bottom: 2px solid; }
+.links li { border-top: 2px solid; }
+.links a, .links .empty { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1.5rem; padding-block: 1.1rem; text-decoration: none; transition: padding .25s; }
+.links b { font: 700 clamp(1.5rem, 3.6vw, 2.4rem)/1.1 var(--head); letter-spacing: -.02em; }
+.links span { overflow-wrap: anywhere; }
+.links a:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: clamp(3rem, 8vw, 6rem); }
+
+@media (min-width: 760px) {
+  .intro { display: grid; grid-template-columns: 7fr 5fr; gap: 2.5rem; align-items: start; }
+  .intro .sub { margin-top: .2rem; }
+  .others li { grid-template-columns: 1fr 1fr; align-items: baseline; gap: 2rem; }
+  .n1 .text { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; }
+  .n1 .text p { margin-top: 0; }
+  .trio { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin-top: 3rem; }
+  .trio .shot:nth-child(3) { display: block; }
+  .trio .shot:nth-child(2) { margin-top: 4rem; margin-bottom: -4rem; }
+  .n1 + .piece { margin-top: clamp(9rem, 16vw, 13rem); }
+  .split { grid-template-columns: 5fr 7fr; gap: clamp(2rem, 7vw, 6rem); align-items: center; }
+  .split .phone { width: 100%; max-width: 21rem; }
+  .channels { grid-template-columns: 7fr 5fr; gap: 2.5rem; align-items: end; }
+  .wide { aspect-ratio: 21 / 9; }
+  .house .text { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .house .text p { margin-top: .3rem; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+}
+@media (max-width: 759px) { .n1 + .piece { margin-top: 8rem; } }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .others li:hover h3 { color: var(--gold); translate: .5rem 0; }
+  .links a:hover { padding-left: .6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Work images light up as they are reached. */
+  .js .shot { transition: opacity .8s, translate .8s cubic-bezier(.2,.7,.2,1); }
+  .js .shot.wait { opacity: .15; translate: 0 1.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a href="#services">Services</a>
+  <a href="#work">Work</a>
+  <a href="#contact">Contact</a>
+  <button class="theme" type="button" aria-label="Switch between light and dark mode">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap stage">
+      <div class="screen">
+        <h1>Wildan</h1>
+        <div class="intro">
+        <p class="lead">I turn ideas into finished apps, websites and stories.</p>
+        <div>
+        <p class="sub">Creator and developer from Indonesia, using AI to go from first sketch to final release.</p>
+        <div class="actions">
+          <a class="btn main" href="#work">See my work</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="crowd" aria-hidden="true">
+      <div class="beam"><i></i></div>
+      <svg class="people" viewBox="0 0 2000 320" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <g id="a" stroke="none"><circle cy="-78" r="25"/><path d="M-60 4C-60-40-34-52-12-56H12C34-52 60-40 60 4Z"/></g>
+          <g id="b"><use href="#a"/><path stroke="none" d="M-25-84-21-111Q0-117 21-111L25-84Z"/></g>
+          <path id="c" stroke="none" d="M-60 4C-57-36-41-44-33-62-37-97-20-109 0-109S37-97 33-62C41-44 57-36 60 4Z"/>
+          <g id="d"><use href="#a"/><circle cy="-109" r="12" stroke="none"/></g>
+          <g id="cat"><path stroke="none" d="M-21 4C-25-24-15-34-13-40L-16-61-6-53H6L16-61 13-40C15-34 25-24 21 4Z"/><path d="M18-4C42-6 40-28 34-38" fill="none" stroke-width="6" stroke-linecap="round"/></g>
+        </defs>
+        <g stroke="none"><circle cx="978" cy="132" r="21"/><circle cx="1022" cy="138" r="15"/><rect x="954" y="148" width="92" height="44" rx="5"/></g>
+        <path d="M985 190 962 322M1015 190 1038 322" stroke-width="7"/>
+        <use href="#b" x="60" y="318"/><use href="#c" x="185" y="318"/><use href="#a" transform="translate(292 318) scale(.72)"/><use href="#d" x="400" y="318"/><use href="#b" x="530" y="318"/>
+        <use href="#c" x="655" y="318"/><use href="#a" transform="translate(752 318) scale(.68)"/><use href="#b" x="858" y="318"/><use href="#cat" x="1000" y="318"/>
+        <use href="#c" x="1130" y="318"/><use href="#a" transform="translate(1230 318) scale(.7)"/><use href="#a" x="1335" y="318"/><use href="#b" x="1475" y="318"/>
+        <use href="#d" transform="translate(1585 318) scale(.74)"/><use href="#c" x="1695" y="318"/><use href="#a" x="1820" y="318"/><use href="#b" x="1945" y="318"/>
+      </svg>
+    </div>
+  </div>
+
+  <section class="band" id="services">
+    <div class="wrap">
+      <h2>What I make</h2>
+      <div class="main-service">
+        <h3>Mobile apps</h3>
+        <p>Android and iOS apps, taken from a rough idea to something people can install and use.</p>
+      </div>
+      <ul class="others">
+        <li><h3>Android games</h3><p>Small, focused games that are easy to pick up.</p></li>
+        <li><h3>Websites</h3><p>Fast, clear pages for products, brands and people.</p></li>
+        <li><h3>YouTube content</h3><p>Scripts, visuals and editing, ready to upload.</p></li>
+        <li><h3>Fiction</h3><p>Original stories, characters and worlds.</p></li>
+        <li><h3>Design</h3><p>Logos, app screens and graphics that belong together.</p></li>
+        <li><h3>Google Sheets templates</h3><p>Tidy sheets that do the counting for you.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!--
+    IMAGES
+    Each placeholder shows the file it is waiting for. Upload an image with that
+    exact name into a folder called "images" next to this file, and it replaces
+    the placeholder automatically. No code changes needed.
+  -->
+  <section class="wrap work" id="work">
+    <h2>Now showing</h2>
+
+    <article class="piece n1">
+      <div class="text">
+        <h3>N1 Master</h3>
+        <p>A Japanese learning app for JLPT N5 and N4, the first two levels of the official language test.</p>
+      </div>
+      <div class="trio">
+        <div class="shot phone"><span><b>N1 Master screenshot</b>images/n1-master-1.png</span><img src="images/n1-master-1.png" alt="N1 Master app screen" loading="lazy" onerror="this.remove()"></div>
+        <div class="shot phone"><span><b>N1 Master screenshot</b>images/n1-master-2.png</span><img src="images/n1-master-2.png" alt="N1 Master app screen" loading="lazy" onerror="this.remove()"></div>
+        <div class="shot phone"><span><b>N1 Master screenshot</b>images/n1-master-3.png</span><img src="images/n1-master-3.png" alt="N1 Master app screen" loading="lazy" onerror="this.remove()"></div>
+      </div>
+    </article>
+
+    <article class="piece split">
+      <div class="shot phone"><span><b>BreakRot screenshot</b>images/breakrot.png</span><img src="images/breakrot.png" alt="BreakRot app screen" loading="lazy" onerror="this.remove()"></div>
+      <div>
+        <h3>BreakRot</h3>
+        <p>A productivity app that blocks the apps that distract you and keeps you moving with a Pomodoro timer.</p>
+      </div>
+    </article>
+
+    <div class="piece channels">
+      <article>
+        <div class="shot video"><span><b>Mister Bercerita video still</b>images/mister-bercerita.jpg</span><img src="images/mister-bercerita.jpg" alt="Still from a Mister Bercerita video" loading="lazy" onerror="this.remove()"></div>
+        <h3>Mister Bercerita</h3>
+        <p>A YouTube channel. The name means “Mister tells stories”.</p>
+      </article>
+      <article>
+        <div class="shot video"><span><b>Cerita Dari Mister video still</b>images/cerita-dari-mister.jpg</span><img src="images/cerita-dari-mister.jpg" alt="Still from a Cerita Dari Mister video" loading="lazy" onerror="this.remove()"></div>
+        <h3>Cerita Dari Mister</h3>
+        <p>Its sister channel on YouTube: “Stories from Mister”.</p>
+      </article>
+    </div>
+
+    <article class="piece house">
+      <div class="shot wide"><span><b>steriahouse.id screenshot</b>images/steriahouse.png</span><img src="images/steriahouse.png" alt="The steriahouse.id website" loading="lazy" onerror="this.remove()"></div>
+      <div class="text">
+        <h3>steriahouse.id</h3>
+        <div><p>My own brand, and the home for things I build under one name.</p>
+        <a class="go" href="https://steriahouse.id" target="_blank" rel="noopener">Visit steriahouse.id</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap how" id="how">
+    <h2>How I work</h2>
+    <ol class="steps">
+      <li><div><h3>Tell me the idea</h3><p>A few sentences are enough. I ask questions until we both see the same thing.</p></div></li>
+      <li><div><h3>See it early</h3><p>You get something real to look at and react to, and we shape it from there.</p></div></li>
+      <li><div><h3>Get it finished</h3><p>I polish the details and hand over work that is ready to release.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>What’s your idea?</h2>
+      <p class="say">Tell me what you want to make. A rough description is a good start.</p>
+      <ul class="links" id="links"></ul>
+      <div class="foot"><span>Wildan, Indonesia</span><a href="#main">Back to top</a></div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ------------------------------------------------------------------
+   YOUR CONTACT DETAILS: fill these in between the quotes.
+   An empty one shows its [PLACEHOLDER] on the page.
+------------------------------------------------------------------- */
+const CONTACT = {
+  email:      '',   // name@example.com
+  linkedin:   '',   // https://www.linkedin.com/in/...
+  googlePlay: '',   // https://play.google.com/store/apps/dev?id=...
+  youtube:    ''    // https://www.youtube.com/@...
+};
+
+const rows = [
+  ['Email', CONTACT.email, '[EMAIL]'],
+  ['LinkedIn', CONTACT.linkedin, '[LINKEDIN]'],
+  ['Google Play', CONTACT.googlePlay, '[GOOGLE PLAY]'],
+  ['YouTube', CONTACT.youtube, '[YOUTUBE]']
+];
+const list = document.getElementById('links');
+for (const [name, value, blank] of rows) {
+  const li = document.createElement('li');
+  const row = document.createElement(value ? 'a' : 'div');
+  const title = document.createElement('b');
+  const detail = document.createElement('span');
+  title.textContent = name;
+  if (value) {
+    const mail = name === 'Email';
+    row.href = mail ? 'mailto:' + value : value;
+    if (!mail) { row.target = '_blank'; row.rel = 'noopener'; }
+    detail.textContent = mail ? value : 'Open ' + name;
+  } else {
+    row.className = 'empty';
+    detail.textContent = blank;
+  }
+  row.append(title, detail);
+  li.append(row);
+  list.append(li);
+}
+
+// Light and dark switch
+document.querySelector('.theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const now = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = now === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+
+// Light up work images on scroll
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const seen = new IntersectionObserver(items => {
+    for (const i of items) if (i.isIntersecting) { i.target.classList.remove('wait'); seen.unobserve(i.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.shot').forEach(el => { el.classList.add('wait'); seen.observe(el); });
+}
+</script>
+</body>
+</html>
